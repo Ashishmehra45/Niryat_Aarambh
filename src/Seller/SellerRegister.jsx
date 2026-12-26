@@ -25,7 +25,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../utils/axiosConfig";
 
 // ==========================================
-// 📋 CHECKLIST DATA (AUSTRALIA & USA)
+// 📋 CHECKLIST DATA (AUSTRALIA, USA, EUROPE & ASIA)
 // ==========================================
 const EXPORT_CHECKLISTS = {
   australia: {
@@ -176,7 +176,135 @@ const EXPORT_CHECKLISTS = {
       },
     ],
   },
+  europe: {
+    label: "India to Europe (EU)",
+    shortLabel: "Europe (EU)",
+    sections: [
+      {
+        title: "1. Export Documents",
+        items: [
+          "Import Export Code (IEC)",
+          "GST registration and LUT, if applicable",
+          "Commercial invoice",
+          "Packing list",
+          "Shipping bill",
+          "Bill of Lading / Airway Bill",
+          "Certificate of Origin, if required",
+          "Insurance certificate, if applicable",
+        ],
+      },
+      {
+        title: "2. Wood Quality Verification",
+        items: [
+          "Wood species declaration",
+          "Country of timber harvest",
+          "Legal timber purchase invoices",
+          "Moisture content test report",
+          "Kiln-drying certificate, if applicable",
+          "Wood quality inspection report",
+          "Structural strength test report",
+          "FSC / PEFC certification, if required",
+          "CITES permit, if applicable",
+        ],
+      },
+      {
+        title: "3. Chemical Verification",
+        items: [
+          "Formaldehyde emission test",
+          "Heavy metal testing",
+          "REACH chemical compliance",
+          "VOC emission test, if required",
+          "Paint and polish safety report",
+          "MSDS / SDS for chemicals",
+          "Adhesive and coating declarations",
+          "Fabric and foam safety testing, if applicable",
+          "Laboratory test reports",
+        ],
+      },
+      {
+        title: "4. European Compliance",
+        items: [
+          "EUDR timber traceability and due diligence",
+          "GPSR product safety documentation",
+          "REACH compliance documentation",
+          "ISPM 15 compliance for wooden packaging",
+          "Product identification and safety labels",
+          "EU-based responsible economic operator",
+          "CE marking only if specific legislation requires it",
+        ],
+      },
+      {
+        title: "5. Before Shipment",
+        items: [
+          "Confirm HS code and import duties",
+          "Verify all chemical test reports",
+          "Complete quality inspection",
+          "Verify packaging and labelling",
+          "Obtain importer approval",
+        ],
+      },
+    ],
+  },
+  asia: {
+    label: "India to Asia",
+    shortLabel: "Asia",
+    sections: [
+      {
+        title: "1. Export Documents",
+        items: [
+          "Import Export Code (IEC)",
+          "GST registration and LUT, if applicable",
+          "Commercial invoice and packing list",
+          "Shipping bill",
+          "Bill of Lading / Air Waybill",
+          "Certificate of Origin, if required",
+        ],
+      },
+      {
+        title: "2. Wood Quality Verification",
+        items: [
+          "Wood species and harvest-country declaration",
+          "Legal timber purchase invoices",
+          "Moisture content test report",
+          "Kiln-drying certificate, if applicable",
+          "Wood quality and strength inspection report",
+          "Phytosanitary or treatment certificate, if required",
+          "CITES permit for controlled species, if applicable",
+        ],
+      },
+      {
+        title: "3. Chemical Verification",
+        items: [
+          "Safety Data Sheets (SDS) for paint, polish and adhesives",
+          "Formaldehyde emission report for engineered wood, if required",
+          "Heavy metal and restricted-substance test reports, if applicable",
+          "Fabric and foam flammability reports, if required",
+          "Supplier declarations for coatings and adhesives",
+        ],
+      },
+      {
+        title: "4. Country-Specific Compliance",
+        items: [
+          "Japan: Check plant quarantine and timber sourcing requirements.",
+          "UAE: Confirm product conformity and labelling requirements.",
+          "Saudi Arabia: Check SABER registration and conformity certification for the product.",
+          "Singapore: Confirm customs, product safety and plant health requirements.",
+        ],
+      },
+      {
+        title: "5. Before Shipment",
+        items: [
+          "Confirm the destination HS code and import duties.",
+          "Verify ISPM 15 marks on regulated wooden packaging.",
+          "Match test reports to the furniture models and materials.",
+          "Obtain written clearance from the importer or customs broker.",
+        ],
+      },
+    ],
+  },
 };
+
+const COUNTRY_KEYS = ["australia", "usa", "europe", "asia"];
 
 const InputField = ({
   label,
@@ -248,6 +376,8 @@ const SellerRegistration = () => {
   const [checklistAnswers, setChecklistAnswers] = useState({
     australia: {},
     usa: {},
+    europe: {},
+    asia: {},
   });
 
   const [formData, setFormData] = useState({
@@ -365,6 +495,8 @@ const SellerRegistration = () => {
     return {
       australia: calcScore("australia"),
       usa: calcScore("usa"),
+      europe: calcScore("europe"),
+      asia: calcScore("asia"),
     };
   }, [checklistAnswers]);
 
@@ -450,6 +582,8 @@ const SellerRegistration = () => {
         JSON.stringify({
           australia: compatibilityScores.australia.percentage,
           usa: compatibilityScores.usa.percentage,
+          europe: compatibilityScores.europe.percentage,
+          asia: compatibilityScores.asia.percentage,
         })
       );
 
@@ -890,9 +1024,9 @@ const SellerRegistration = () => {
                   </div>
                 </div>
 
-                {/* Live Score Cards for Australia & USA */}
+                {/* Live Score Cards for Australia, USA, Europe (EU) & Asia */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {["australia", "usa"].map((cKey) => {
+                  {COUNTRY_KEYS.map((cKey) => {
                     const score = compatibilityScores[cKey];
                     const isSelected = activeCountry === cKey;
                     return (
@@ -905,12 +1039,12 @@ const SellerRegistration = () => {
                             : "bg-slate-800/50 border-slate-700 hover:border-slate-500"
                         }`}
                       >
-                        <div className="flex justify-between items-center mb-2">
+                        <div className="flex justify-between items-center mb-2 gap-2">
                           <span className="text-sm font-bold text-white">
                             {EXPORT_CHECKLISTS[cKey].label}
                           </span>
                           <span
-                            className={`text-sm font-black px-2.5 py-0.5 rounded-full border ${getScoreColor(
+                            className={`text-xs font-black px-2.5 py-0.5 rounded-full border whitespace-nowrap ${getScoreColor(
                               score.percentage
                             )}`}
                           >
