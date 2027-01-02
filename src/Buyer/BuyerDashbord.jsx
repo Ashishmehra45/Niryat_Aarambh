@@ -284,6 +284,19 @@ const MarketplaceHome = () => {
 
       {/* 👑 HERO SECTION (Premium IndiaMART Style) */}
       <div className="bg-[#0f172a] relative overflow-hidden">
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80')",
+          }}
+        ></div>
+
+        {/* Dark Gradient Overlay (Text readability ke liye) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a]/90 via-[#0f172a]/80 to-[#0f172a]/95 pointer-events-none"></div>
+
+        {/* Subtle Dot Pattern */}
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
@@ -292,17 +305,18 @@ const MarketplaceHome = () => {
             backgroundSize: "32px 32px",
           }}
         ></div>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-20 relative z-10 text-center">
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 sm:py-24 relative z-10 text-center">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4 drop-shadow-sm">
             India's Premium B2B{" "}
-            <span className="text-blue-500">Marketplace</span>
+            <span className="text-blue-400">Marketplace</span>
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base mb-8 max-w-2xl mx-auto font-medium">
+          <p className="text-slate-200 text-sm sm:text-base mb-8 max-w-2xl mx-auto font-medium">
             Connecting global buyers with verified sellers. Transparent trade,
             complete trust.
           </p>
 
-          <div className="max-w-3xl mx-auto flex items-center bg-white rounded-xl p-1.5 shadow-xl focus-within:ring-4 focus-within:ring-blue-500/30 transition-all">
+          <div className="max-w-3xl mx-auto flex items-center bg-white rounded-xl p-1.5 shadow-2xl focus-within:ring-4 focus-within:ring-blue-500/40 transition-all">
             <div className="pl-4 pr-2 text-slate-400">
               <Search size={20} />
             </div>
@@ -313,21 +327,21 @@ const MarketplaceHome = () => {
               placeholder="Search products, suppliers, or categories..."
               className="flex-1 w-full bg-transparent border-none outline-none text-slate-800 px-2 py-3 sm:py-3.5 text-sm sm:text-base placeholder:text-slate-400"
             />
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 rounded-lg font-bold text-sm sm:text-base transition-colors">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 rounded-lg font-bold text-sm sm:text-base transition-colors cursor-pointer">
               Search
             </button>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-slate-300 text-xs font-bold uppercase tracking-wider">
-            <span className="flex items-center gap-1.5">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-slate-200 text-xs font-bold uppercase tracking-wider">
+            <span className="flex items-center gap-1.5 bg-white/5 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
               <ShieldCheck size={16} className="text-emerald-400" /> Verified
               Exporters
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 bg-white/5 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
               <TrendingUp size={16} className="text-blue-400" /> Direct
               Wholesale
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 bg-white/5 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
               <CheckCircle2 size={16} className="text-amber-400" /> Safe Trading
             </span>
           </div>
